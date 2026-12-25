@@ -59,6 +59,16 @@ export function cartaDoDia(n, data = new Date()) {
   return embaralha(n, gerador(Math.floor(d / n) * 2654435761))[((d % n) + n) % n];
 }
 
+// Cem histórias: as já lidas, na ordem em que as lanternas se apagaram.
+export const leLidas = (guardado, existe) => [...new Set(String(guardado ?? '').split(','))].filter(existe);
+
+// A próxima lanterna acesa, na ordem do baralho. O aoandon só aparece quando todas se apagam, então a história dele fica por último.
+const ULTIMA = '7-de-paus';
+export function proximaAcesa(ids, lidas) {
+  const acesas = ids.filter((id) => !lidas.includes(id));
+  return acesas.find((id) => id !== ULTIMA) ?? acesas[0] ?? null;
+}
+
 export const TIRAGENS = {
   1: { nome: 'Uma carta', casas: ['Sua carta'] },
   3: { nome: 'Três cartas', casas: ['Passado', 'Presente', 'Futuro'] },

@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test \"testes/*.test.mjs\""
+    "test": "node --test \"testes/*.test.mjs\"",
+    "mapa": "node ferramentas/mapa.mjs"
   }
 }

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { TIRAGENS, cartaDoDia, embaralha, enderecoDaTiragem, leTiragem, procura, simples } from '../js/cartas.js';
+import { TIRAGENS, cartaDoDia, embaralha, enderecoDaTiragem, leLidas, leTiragem, procura, proximaAcesa, simples } from '../js/cartas.js';
 import { cartas } from './pagina.mjs';
 
 const existe = (id) => cartas.some((c) => c.id === id);
@@ -69,4 +69,20 @@ test('endereço de tiragem estragado não abre nada', () => {
   for (const h of ['#tiragem', '#tiragem/', '#tiragem/na-mesa', '#tiragem/o-louco,o-sol', '#tiragem/o-louco,o-louco,o-sol',
     '#tiragem/o-louco,o-sol,nada', '#tiragem/<img>', '#tiragem/O-LOUCO']) assert.equal(leTiragem(h, existe), null, h);
   assert.deepEqual(Object.keys(TIRAGENS), ['1', '3']);
+});
+
+test('as lanternas apagadas voltam na ordem, sem repetida nem carta que não existe', () => {
+  assert.deepEqual(leLidas('o-sol,o-louco,o-sol,nada', existe), ['o-sol', 'o-louco']);
+  for (const vazio of [null, undefined, '', ',,', '<img>']) assert.deepEqual(leLidas(vazio, existe), [], String(vazio));
+});
+
+test('a próxima lanterna segue o baralho e deixa o aoandon para o fim', () => {
+  const todas = cartas.map((c) => c.id);
+  assert.equal(proximaAcesa(todas, []), 'o-louco');
+  assert.equal(proximaAcesa(todas, ['o-louco', 'a-sacerdotisa']), 'o-mago');
+  // Lendo sempre a próxima, as 78 saem uma vez cada, e a do aoandon é a última.
+  const lidas = [];
+  for (let id = proximaAcesa(todas, lidas); id; id = proximaAcesa(todas, lidas)) lidas.push(id);
+  assert.equal(new Set(lidas).size, 78);
+  assert.equal(lidas.at(-1), '7-de-paus');
 });
