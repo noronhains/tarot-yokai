@@ -18,6 +18,16 @@ export const letra = (kanji) => (kanji.length <= 3 ? null : kanji.length <= 5 ? 
 export const folha = (c, classe) => el('span', { class: classe ? `folha ${classe}` : 'folha', 'data-naipe': c.naipe },
   el('span', { lang: 'ja', class: letra(c.kanji) }, c.kanji));
 
+// A gravura da carta em outro canto da página; se não houver ou não carregar, o nome em japonês.
+export function gravura(c, { classe, tamanho } = {}) {
+  const img = $('.figura img', c.no)?.cloneNode();
+  if (!img) return folha(c, classe);
+  img.alt = '';
+  if (tamanho) img.sizes = tamanho;
+  img.addEventListener('error', () => img.parentNode.replaceWith(folha(c, classe)));
+  return el('span', { class: 'moldura' }, img);
+}
+
 let some;
 export function avisa(texto) {
   const caixa = $('.aviso');

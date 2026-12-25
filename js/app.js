@@ -1,6 +1,9 @@
 // Liga a página: lê as cartas do próprio HTML e mostra um pedaço por vez, pelo que vem depois do #.
 import { cartaDoDia, leTiragem, procura } from './cartas.js';
-import { $, el, folha, mandaLink, rotuloDoLink } from './pecas.js';
+import { iniciaLanternas } from './lanternas.js';
+import { leMapa } from './lugares.js';
+import { iniciaMapa, ondeFica } from './mapa.js';
+import { $, el, folha, gravura, mandaLink, rotuloDoLink } from './pecas.js';
 import { iniciaTiragem } from './tiragem.js';
 
 const raiz = document.documentElement;
@@ -21,6 +24,8 @@ const cartas = volumes.flatMap((v) => [...v.querySelectorAll('article')].map((no
 })));
 const porId = new Map(cartas.map((c) => [c.id, c]));
 const naMesa = iniciaTiragem(cartas, porId);
+const lanternas = iniciaLanternas(cartas);
+const noMapa = iniciaMapa(cartas, porId);
 
 // Sumários
 
@@ -44,8 +49,10 @@ function prepara(c) {
   const i = cartas.indexOf(c);
   const vizinha = (outra, rotulo, classe) => outra && el('a', { href: `#${outra.id}`, class: classe, rel: classe ? 'next' : 'prev' },
     el('small', null, rotulo), el('span', null, outra.yokai));
+  $('.origem .fontes', c.no).before(ondeFica(c) || '');
   $('.corpo', c.no).append(el('div', { class: 'acoes' },
-    el('button', { type: 'button', class: 'botao leve', onclick: () => mandaLink(`${c.yokai}, ${c.titulo}`, location.href) }, rotuloDoLink())));
+    el('button', { type: 'button', class: 'botao leve', onclick: () => mandaLink(`${c.yokai}, ${c.titulo}`, location.href) }, rotuloDoLink())),
+  lanternas.naCarta(c));
   c.no.append(el('nav', { class: 'vizinhas', 'aria-label': 'Outras cartas' },
     vizinha(cartas[i - 1], 'Anterior'), vizinha(cartas[i + 1], 'Próxima', 'prox')));
 }
@@ -58,17 +65,12 @@ function cartaDeHoje() {
   if (hoje.toDateString() === diaNaTela) return;
   diaNaTela = hoje.toDateString();
   const c = cartas[cartaDoDia(cartas.length, hoje)];
-  const gravura = $('.figura img', c.no)?.cloneNode();
-  if (gravura) {
-    gravura.alt = '';
-    gravura.addEventListener('error', () => gravura.parentNode.replaceWith(folha(c)));
-  }
   const data = new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(hoje);
   const dia = $('.dia');
   dia.replaceChildren($('h2', dia),
     el('p', { class: 'data' }, data[0].toUpperCase() + data.slice(1)),
     el('a', { class: 'pagina', href: `#${c.id}` },
-      gravura ? el('span', { class: 'moldura' }, gravura) : folha(c),
+      gravura(c),
       el('span', { class: 'nome' }, el('span', { class: 'posicao' }, c.titulo), ' ', c.yokai)),
     el('p', { class: 'nota' }, c.nota));
 }
@@ -119,11 +121,17 @@ document.fonts?.addEventListener('loadingdone', () => { if (!mexeu) coloca(alvo)
 function rota() {
   const h = location.hash;
   if (h === '#tiragem' || h.startsWith('#tiragem/')) return { vista: 'tiragem', ids: leTiragem(h, (id) => porId.has(id)) };
+  if (h === '#mapa' || h.startsWith('#mapa/')) return { vista: 'mapa', provincia: leMapa(h) };
+  if (h === '#cem-historias') return { vista: 'cem-historias' };
   const carta = porId.get(h.slice(1));
   if (carta) return { vista: 'carta', carta, volume: carta.no.parentNode };
   const volume = volumes.find((v) => `#${v.id}` === h);
   return volume ? { vista: 'volume', volume } : { vista: 'inicio' };
 }
+
+const TITULOS = { tiragem: 'Tirar cartas', mapa: 'Mapa dos yōkai', 'cem-historias': 'Cem histórias' };
+const corDaBarra = $('meta[name="theme-color"]');
+const papel = corDaBarra.content;
 
 function mostra(vindoDe) {
   const r = rota();
@@ -135,18 +143,23 @@ function mostra(vindoDe) {
     r.carta.no.classList.add('aberta');
   }
   if (r.vista === 'tiragem') naMesa(r.ids);
+  if (r.vista === 'cem-historias') lanternas.abreSala();
   if (r.vista === 'inicio') {
     cartaDeHoje();
+    lanternas.naEntrada();
     if (vindoDe != null && jaVisto == null) campo.value = '';
     busca();
   }
   corpo.dataset.vista = r.vista;
-  document.title = r.carta ? `${r.carta.yokai}, ${r.carta.titulo} | Yōkai Tarot`
-    : r.volume ? `${$('h2', r.volume).textContent} | Yōkai Tarot`
-      : r.vista === 'tiragem' ? 'Tirar cartas | Yōkai Tarot' : tituloDoSite;
+  corDaBarra.content = r.vista === 'cem-historias' ? '#0c1f2e' : papel;
+  const nome = r.carta ? `${r.carta.yokai}, ${r.carta.titulo}` : r.volume ? $('h2', r.volume).textContent : TITULOS[r.vista];
+  document.title = nome ? `${nome} | Yōkai Tarot` : tituloDoSite;
   raiz.classList.remove('abrindo');
 
-  coloca(jaVisto ?? 0);
+  const ate = r.vista === 'mapa' ? noMapa(r.provincia) : 0;
+  coloca(jaVisto ?? ate);
+  if (r.carta) lanternas.abreCarta(r.carta);
+  else lanternas.fechaCarta();
   if (vindoDe != null) {
     const dentro = r.carta?.no ?? r.volume ?? $(`#${r.vista}`);
     // Voltando, o foco fica no link por onde a pessoa saiu; entrando, no título.

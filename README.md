@@ -1,6 +1,6 @@
 # Yōkai Tarot
 
-As 78 cartas do Yōkai Tarot (Lo Scarabeo, arte de Marga Biazzi, texto de Paolo Bertazzo) em português: quem é cada criatura do folclore japonês, de onde vem a história e o que a carta diz. Tem carta do dia, busca e tiragem.
+As 78 cartas do Yōkai Tarot (Lo Scarabeo, arte de Marga Biazzi, texto de Paolo Bertazzo) em português: quem é cada criatura do folclore japonês, de onde vem a história e o que a carta diz. Tem carta do dia, busca, tiragem, o jogo das cem histórias e um mapa de onde cada uma acontece.
 
 No ar em https://noronhains.github.io/tarot-yokai/
 
@@ -24,15 +24,23 @@ O teste usa só o Node 22 ou mais novo.
 | `js/inicio.js` | Roda antes de a página aparecer e devolve a página inteira se o resto não carregar |
 | `js/app.js` | Mostra um pedaço por vez pelo endereço (`#copas`, `#o-louco`, `#tiragem`), busca, carta do dia |
 | `js/tiragem.js` | Tirar cartas |
+| `js/lanternas.js` | As cem histórias: a lanterna no fim de cada carta e a sala com as 78. O que já foi lido fica só no aparelho |
+| `js/mapa.js` | A tela do mapa e o “No mapa” no fim da carta |
+| `js/lugares.js` | Em que província cada história acontece |
+| `js/provincias.js`, `img/dragao.svg`, `img/mapa.svg` | O desenho do mapa. São gerados: mude `ferramentas/mapa.mjs` e rode `npm run mapa` |
 | `js/imagem.js` | Desenha a imagem da tiragem |
-| `js/cartas.js` | Embaralhar, carta do dia, busca e endereço da tiragem, sem tocar na página |
-| `testes/` | Confere as regras acima e o HTML: 78 cartas, fontes, links, imagens, ideogramas |
+| `js/cartas.js` | Embaralhar, carta do dia, busca, endereço da tiragem e próxima lanterna, sem tocar na página |
+| `testes/` | Confere as regras acima e o HTML: 78 cartas, fontes, links, imagens, ideogramas, lugares |
 
 ## Mudar um texto
 
 Edite o `<article>` da carta no `index.html`. Todo trecho em japonês vai dentro de `<span lang="ja">`. A página baixa só os ideogramas que usa: se entrar um novo, `npm test` diz qual falta acrescentar no `text=` da fonte Shippori Mincho.
 
 Fato novo em “De onde vem” precisa de fonte no fim da carta.
+
+## Pôr uma história no mapa
+
+Uma linha em `LUGARES`, no `js/lugares.js`: a carta, a província e o que se conta lá. O lugar precisa estar escrito no texto da carta, com fonte; `npm test` acusa nome ou data que só apareça no mapa. História sem lugar certo fica na lista “Sem lugar no mapa”.
 
 ## Imagens
 
