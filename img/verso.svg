@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 240">
+  <rect width="140" height="240" rx="4" fill="#b5301b"/>
+  <rect x="8" y="8" width="124" height="224" rx="1" fill="none" stroke="#e3b950" stroke-width="2.5"/>
+  <rect x="14" y="14" width="112" height="212" fill="none" stroke="#e3b950" stroke-width="1"/>
+  <path d="M70 91a29 29 0 1 0 29 29 23 23 0 0 1-29-29z" fill="#fbf8f1"/>
+  <g id="chama" fill="#e3b950"><path d="M70 78c-9.6 0-15-6.6-15-13.8 0-9 7.8-13.2 12-22.2 2.4 6 12 10.8 12 20.4 0 4.8-1.8 7.8-4.2 9.6 1.2-2.4 1.2-5.4-.6-7.8-1.2 4.2-4.2 5.4-6.6 5.4 1.8 2.7 5.4 4.8 2.4 8.4z"/></g>
+  <use href="#chama" transform="rotate(180 70 120)"/>
+</svg>
