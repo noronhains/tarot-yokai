@@ -20,10 +20,11 @@ test('toda carta tem nome, japonês, tradução, história, leitura e fonte', ()
   for (const { id, html } of artigos) assert.match(html, /<p class="fontes">[\s\S]*?href="https:\/\/(ja|en|pt)\.wikipedia\.org\//, `${id} sem fonte`);
 });
 
-test('toda gravura tem descrição, tamanho e link para o original', () => {
+test('toda gravura tem descrição, tamanho e link para o original; desenho novo diz que é novo', () => {
   for (const { id, html } of artigos.filter((a) => a.html.includes('<img'))) {
     assert.match(html, /<img [^>]*width="\d+" height="\d+" alt="[^"]{15,}"/, `${id}: descrição ou tamanho`);
-    assert.match(html, /<figcaption>[\s\S]*href="https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${id}: original`);
+    if (html.includes('src="img/desenhos/')) assert.match(html, /<figcaption>Desenho novo, feito com inteligência artificial/, `${id}: desenho sem aviso`);
+    else assert.match(html, /<figcaption>[\s\S]*href="https:\/\/commons\.wikimedia\.org\/wiki\/File:/, `${id}: original`);
   }
 });
 

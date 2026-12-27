@@ -44,4 +44,4 @@ Uma linha em `LUGARES`, no `js/lugares.js`: a carta, a província e o que se con
 
 ## Imagens
 
-As gravuras, pinturas e fotos são de domínio público e vêm direto do Wikimedia Commons; a legenda de cada uma leva ao original. Não são a arte do baralho, que tem direitos autorais. Se uma sair do ar, a carta mostra o nome em japonês no lugar.
+As gravuras, pinturas e fotos são de domínio público e vêm direto do Wikimedia Commons; a legenda de cada uma leva ao original. As de `img/desenhos/` são a exceção: não achamos gravura antiga aberta desses yōkai, então são desenhos novos, feitos com inteligência artificial a partir do que a carta conta, e a legenda diz isso. Se aparecer uma antiga, ela toma o lugar. Não são a arte do baralho, que tem direitos autorais. Se uma sair do ar, a carta mostra o nome em japonês no lugar.
