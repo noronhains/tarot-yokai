@@ -1,0 +1,281 @@
+/* Livro dos yōkai: a sala toma a cor do capítulo, e o livro fica aberto no meio dela. */
+:root {
+  --papel: #fbf7ec;
+  --verso: #f0e9d8;
+  --tinta: #221a17;
+  --tinta2: #5c4b40;
+  --risco: #d9cdb6;
+  --fita: #c3222b;
+  --sala: #6d1a12;
+  --trama: url('../img/uroko.svg');
+  --texto: 'EB Garamond', Garamond, Georgia, serif;
+  --mincho: 'Shippori Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  color-scheme: light;
+}
+[data-capitulo='montanha'] { --sala: #34513b; --trama: url('../img/asanoha.svg'); }
+[data-capitulo='agua'] { --sala: #1f4260; --trama: url('../img/seigaiha.svg'); }
+[data-capitulo='casa'] { --sala: #7a4f12; --trama: url('../img/kikko.svg'); }
+[data-capitulo='estrada'] { --sala: #41345c; --trama: url('../img/tachiwaki.svg'); }
+[data-capitulo='objeto'] { --sala: #8c3a1b; --trama: url('../img/kikko.svg'); }
+[data-capitulo='fantasma'] { --sala: #2f4548; --trama: url('../img/tachiwaki.svg'); }
+[data-capitulo='bicho'] { --sala: #5e3d2a; --trama: url('../img/uroko.svg'); }
+[data-capitulo='deus'] { --sala: #a3271a; --trama: url('../img/seigaiha.svg'); }
+[data-capitulo='conto'] { --sala: #7b3156; --trama: url('../img/asanoha.svg'); }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  background: var(--sala) var(--trama) center top / 46px;
+  color: var(--papel);
+  font: 400 1.1875rem/1.5 var(--texto);
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: clip;
+  transition: background-color 500ms;
+}
+[hidden] { display: none !important; }
+.so-voz { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+html:not(.js) .so-js { display: none !important; }
+.abrindo main { visibility: hidden; }
+[lang='ja'] { font-family: var(--mincho); font-weight: 700; font-style: normal; }
+a { color: inherit; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+img { max-width: 100%; height: auto; display: block; }
+button, input { font: inherit; color: inherit; }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.1; text-wrap: balance; }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; box-shadow: 0 0 0 3px var(--papel); }
+:is(h3, main):focus { outline: none; box-shadow: none; }
+.pular { position: absolute; left: 16px; top: -80px; background: var(--papel); color: var(--tinta); padding: 10px 16px; z-index: 9; }
+.pular:focus { top: 8px; }
+
+main, .topo, footer { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 12px; }
+main { flex: 1; }
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-inline: 18px; }
+.topo p { font-weight: 600; }
+.topo a { display: inline-block; padding: 12px 0; text-decoration: none; }
+.topo a:hover { text-decoration: underline; }
+.topo nav { display: flex; gap: 20px; }
+[data-vista='capa'] .topo p { visibility: hidden; }
+footer { padding: 24px 18px 32px; font-size: 1.0625rem; line-height: 1.4; }
+footer p { max-width: 72ch; }
+
+.js #mesa, .js .capitulo, .js article, .js .capitulo > h2, .js .barra { display: none; }
+.js [data-vista='pagina'] #mesa, .js .capitulo.aberto { display: block; }
+.js [data-vista='pagina'] #capa { display: none; }
+.js [data-vista='pagina'] footer { display: none; }
+
+/* A página */
+#mesa { position: relative; perspective: 2600px; touch-action: pan-y pinch-zoom; }
+article, .js article.aberta, .virada.uma .copia { display: flex; flex-direction: column; }
+article, .face { background: var(--papel); color: var(--tinta); }
+article { padding: 20px 20px 28px; min-height: calc(100dvh - 128px); }
+.js .capitulo > article:not(.aberta) { display: none; }
+.pagina, .corrido { display: contents; }
+article header { order: -1; position: relative; min-height: 6.25rem; padding-right: 4.25rem; }
+h3 { font-size: clamp(2.125rem, 1.6rem + 2.4vw, 3.375rem); letter-spacing: -0.015em; }
+.traducao { font-style: italic; color: var(--tinta2); margin-top: 6px; line-height: 1.3; }
+/* O nome em japonês numa tira na borda, como a etiqueta dos guias ilustrados. */
+.tira {
+  position: absolute;
+  right: 0;
+  top: -20px;
+  background: var(--sala);
+  color: var(--papel);
+  writing-mode: vertical-rl;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  font-size: 1.5rem;
+  padding: 16px 10px 12px;
+  white-space: nowrap;
+}
+.tira[data-t='medio'] { font-size: 1.1875rem; }
+.tira[data-t='longo'] { font-size: 0.9375rem; }
+figure { margin: 18px 0 0; }
+figure img, .sem-gravura { margin-inline: auto; }
+figure img { width: auto; max-height: 62vh; mix-blend-mode: multiply; }
+figcaption { font-size: 1rem; line-height: 1.3; color: var(--tinta2); margin-top: 8px; }
+figcaption a { white-space: nowrap; }
+.sem-gravura {
+  margin-top: 18px;
+  width: min(100%, 300px);
+  aspect-ratio: 3 / 4;
+  display: grid;
+  place-items: center;
+  background: var(--sala) var(--trama) center / 46px;
+  color: var(--papel);
+  border: 8px solid var(--papel);
+  box-shadow: 0 0 0 2px var(--sala);
+}
+.sem-gravura span { writing-mode: vertical-rl; line-height: 1; letter-spacing: 0.06em; font-size: 4rem; }
+.sem-gravura .medio { font-size: 2.875rem; }
+.sem-gravura .longo { font-size: 1.875rem; }
+dl { margin: 16px 0 4px; line-height: 1.3; }
+dl div { display: grid; grid-template-columns: 6.5rem 1fr; gap: 12px; padding: 7px 0; border-top: 1px solid var(--risco); }
+dl div:last-child { border-bottom: 1px solid var(--risco); }
+dt { color: var(--sala); font-weight: 600; }
+dd { margin: 0; }
+.historia { margin-top: 16px; }
+.historia p + p { margin-top: 0.7em; }
+.origem { margin-top: 20px; }
+h4 { font-size: 1.1875rem; margin-bottom: 2px; color: var(--sala); }
+.fontes { margin-top: 10px; font-size: 1.0625rem; line-height: 1.7; color: var(--tinta2); }
+.folio { display: none; }
+
+/* A fita fica presa no livro, por cima da página marcada. */
+.fita {
+  position: absolute;
+  z-index: 4;
+  top: -8px;
+  right: 84px;
+  width: 22px;
+  height: 74px;
+  background: linear-gradient(90deg, #a31a23, var(--fita) 30% 75%, #a31a23);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 11px), 0 100%);
+  pointer-events: none;
+}
+.longe { padding: 2px 6px 10px; }
+.longe a { display: inline-block; padding: 4px 0; }
+
+.barra {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  background: var(--sala);
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+}
+.js [data-vista='pagina'] .barra { display: grid; grid-template-columns: 1fr auto auto 1fr; gap: 6px; align-items: center; }
+.barra :is(button, a) {
+  min-height: 48px;
+  padding: 4px 14px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.barra .volta { justify-content: flex-start; }
+.barra .segue { justify-content: flex-end; }
+.barra :is(.volta, .segue) > [aria-hidden] { font-size: 2rem; line-height: 1; margin-top: -0.15em; }
+.barra .marca { background: var(--papel); color: #9c1620; font-weight: 600; min-width: 8.2rem; border-radius: 2px; }
+.barra [aria-disabled='true'] { cursor: default; }
+.barra :is(.volta, .segue)[aria-disabled='true'] { opacity: 0.4; }
+.barra .marca[aria-disabled='true'] { background: none; color: inherit; font-weight: 400; }
+.abas { display: none; }
+
+/* A folha virando */
+.virada { position: absolute; inset: 0 0 auto; z-index: 3; pointer-events: none; transform-style: preserve-3d; }
+.face { overflow: hidden; }
+.virada .copia { min-height: 100%; }
+.folha { position: absolute; inset: 0; transform-style: preserve-3d; transform-origin: left center; will-change: transform; }
+.folha .face { position: absolute; inset: 0; backface-visibility: hidden; box-shadow: 0 0 34px #0006; }
+.folha .verso { transform: rotateY(180deg); background: var(--verso); }
+.parada { position: absolute; inset: 0; }
+
+/* Capa */
+#capa { display: grid; gap: 24px; padding: 4px 6px 20px; }
+.sobrecapa { position: relative; display: block; width: min(64vw, 300px); margin-inline: auto; box-shadow: 3px 4px 0 -1px var(--papel), 3px 4px 0 0 #0005, 6px 8px 0 -2px var(--papel), 6px 8px 0 -1px #0005, 10px 16px 40px #0007; }
+.sobrecapa img { aspect-ratio: 5 / 7; object-fit: cover; }
+.sobrecapa span { position: absolute; right: 7%; bottom: 5%; writing-mode: vertical-rl; background: var(--fita); color: var(--papel); font-size: 2rem; line-height: 1; letter-spacing: 0.1em; padding: 16px 10px 12px; }
+h1 { font-size: clamp(2.5rem, 1.9rem + 3vw, 4.25rem); letter-spacing: -0.02em; }
+.abertura > * + * { margin-top: 16px; }
+.abertura p { max-width: 46ch; }
+.botao { display: inline-flex; align-items: center; min-height: 52px; padding: 8px 26px; background: var(--papel); color: #7d1a12; font-weight: 600; font-size: 1.25rem; text-decoration: none; border-radius: 2px; }
+.botao:hover { background: #fff; text-decoration: underline; }
+.busca { max-width: 30rem; }
+.busca label { display: block; font-weight: 600; margin-bottom: 6px; }
+.busca input { width: 100%; min-height: 52px; padding: 8px 16px; background: var(--papel); color: var(--tinta); border: 0; border-radius: 2px; }
+.busca small { display: block; font-size: 1.0625rem; margin-top: 6px; }
+.indices { background: var(--papel); color: var(--tinta); padding: 18px 18px 26px; margin-inline: -6px; }
+.ordem { border: 0; padding: 0; display: flex; gap: 10px; margin-bottom: 8px; }
+.ordem label { position: relative; display: inline-flex; align-items: center; min-height: 48px; padding: 6px 18px; border: 2px solid var(--risco); border-radius: 2px; cursor: pointer; }
+.ordem input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.ordem label:has(input:checked) { border-color: var(--tinta); background: var(--tinta); color: var(--papel); }
+.ordem label:has(input:focus-visible) { outline: 3px solid var(--fita); outline-offset: 2px; }
+.conta:not(:empty) { padding: 4px 0 8px; color: var(--tinta2); }
+.lista section { break-inside: avoid-column; }
+.lista h2 { color: var(--sala); font-size: 1.5rem; margin: 26px 0 6px; }
+.lista ol { list-style: none; padding: 0; }
+.lista a { display: block; padding: 9px 0; border-bottom: 1px solid var(--risco); text-decoration: none; line-height: 1.25; }
+.lista a:hover strong { text-decoration: underline; }
+.lista strong { font-weight: 600; font-size: 1.25rem; }
+.lista [lang='ja'] { color: var(--sala); margin-left: 4px; }
+.lista small { display: block; font-size: 1.0625rem; color: var(--tinta2); }
+
+.aviso { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--tinta); color: var(--papel); padding: 10px 18px; border-radius: 2px; width: max-content; max-width: calc(100vw - 32px); z-index: 8; }
+.aviso:empty { display: none; }
+.aviso button { background: none; border: 0; padding: 8px 4px; text-decoration: underline; text-underline-offset: 0.18em; cursor: pointer; }
+
+html:not(.js) .capitulo > h2 { font-size: 2.25rem; margin: 48px 0 16px; }
+html:not(.js) article { min-height: 0; margin-bottom: 20px; }
+
+@media (max-width: 480px) {
+  .barra .rotulo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+@media (min-width: 700px) {
+  .lista ol { columns: 2; column-gap: 44px; }
+  .lista li { break-inside: avoid; }
+  .indices { padding: 26px 34px 40px; }
+}
+
+@media (min-width: 940px) {
+  main { padding-inline: 56px; }
+  #capa { grid-template-columns: 360px minmax(0, 1fr); gap: 40px 72px; align-items: center; padding-top: 12px; }
+  .sobrecapa { width: 100%; }
+  .indices { grid-column: 1 / -1; margin: 0; }
+  .lista ol { columns: 3; }
+
+  article, .js article.aberta, .virada.uma .copia { display: grid; grid-template-columns: 1fr 1fr; }
+  article { padding: 0; min-height: max(600px, calc(100dvh - 148px)); box-shadow: 0 10px 44px #0005; }
+  .pagina { display: flex; flex-direction: column; position: relative; background: var(--papel); color: var(--tinta); padding: 34px 40px 44px; }
+  /* A dobra no meio do livro */
+  .esq { background: linear-gradient(270deg, #cdbf9f, #ece3cf 3%, var(--papel) 11%); }
+  .dir { background: linear-gradient(90deg, #cdbf9f, #ece3cf 3%, var(--papel) 11%); padding-left: 52px; }
+  figure { margin: auto 0; }
+  figure img { max-height: max(380px, calc(100dvh - 430px)); }
+  .sem-gravura { margin-block: auto; }
+  dl { margin: 22px 0 0; }
+  /* O texto contorna a tira. */
+  .corrido { display: block; }
+  article header { position: static; min-height: 0; padding-right: 0; }
+  .tira { position: static; float: right; margin: -34px -8px 14px 22px; font-size: 2rem; padding: 26px 12px 16px; }
+  .tira[data-t='medio'] { font-size: 1.5rem; }
+  .tira[data-t='longo'] { font-size: 1.125rem; }
+  .historia { margin-top: 20px; }
+  .origem { margin-top: auto; padding-top: 20px; }
+  .folio { display: block; position: absolute; right: 40px; bottom: 14px; font-size: 1.0625rem; color: var(--tinta2); }
+  .fita { right: auto; left: calc(50% + 14px); width: 26px; height: 120px; top: -10px; }
+
+  .virada.duas .parada, .virada.duas .folha { inset: 0 auto 0 0; width: 50%; }
+  .virada.duas.indo .folha, .virada.duas.voltando .parada { left: 50%; }
+  .virada.duas.voltando .folha { transform-origin: right center; }
+  .virada.duas .copia { height: 100%; }
+
+  /* Índice de dedo: uma aba por capítulo na beira do livro. */
+  .js .abas { position: absolute; left: 100%; top: 26px; display: grid; gap: 3px; z-index: 2; }
+  .abas a { display: grid; place-items: center; width: 38px; height: 46px; background: var(--sala); border: 1px solid #fff5; border-left: 0; border-radius: 0 5px 5px 0; text-decoration: none; font-size: 1.1875rem; }
+  .abas a:hover { width: 46px; }
+  .abas a[aria-current] { width: 46px; background: var(--papel); color: var(--sala); }
+
+  .barra { padding-block: 8px; }
+  .js [data-vista='pagina'] .barra { grid-template-columns: 1fr auto auto 1fr; max-width: 1068px; width: 100%; margin-inline: auto; background: none; }
+  .barra :is(.volta, .segue, .posicao) { background: var(--sala); }
+  .barra .volta { justify-self: start; }
+  .barra .segue { justify-self: end; }
+}
+
+@media (min-width: 1180px) { body { font-size: 1.25rem; } }
+
+@media (prefers-reduced-motion: reduce) { body { transition: none; } }
+
+@media print {
+  body { background: none; color: var(--tinta); }
+  .topo nav, .barra, .abas, .longe, .fita, .aviso { display: none !important; }
+  article { box-shadow: none; min-height: 0; }
+}

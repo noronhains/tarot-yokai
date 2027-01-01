@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- Gerado por ferramentas/livro.mjs a partir de livro/modelo.html e livro/textos/. Não edite livro/index.html à mão: mude lá e rode npm run livro. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Livro dos yōkai</title>
+<meta name="description" content="{{total}} criaturas do folclore japonês para folhear uma a uma: gravuras antigas, onde vive, o que faz e de onde vem a história.">
+<meta property="og:title" content="Livro dos yōkai">
+<meta property="og:description" content="{{total}} criaturas do folclore japonês para folhear uma a uma.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://noronhains.github.io/tarot-yokai/livro/">
+<meta property="og:image" content="https://noronhains.github.io/tarot-yokai/img/cartaz-livro.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="theme-color" content="#6d1a12">
+<link rel="icon" href="../img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icone-180.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@700&amp;display=swap&amp;text={{ideogramas}}">
+<link rel="stylesheet" href="livro.css">
+<script src="../js/inicio.js"></script>
+<script type="module" src="js/livro.js"></script>
+</head>
+<body data-vista="capa">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <p><a href="#capa">Livro dos yōkai</a></p>
+  <nav aria-label="Principal"><a class="so-js" href="#procurar">Procurar</a> <a href="../">Yōkai Tarot</a></nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<section id="capa" aria-labelledby="t-livro">
+  <a class="sobrecapa" href="#tengu" tabindex="-1" aria-hidden="true">
+    <img src="img/capa.webp" alt="" width="900" height="1260">
+    <span lang="ja">妖怪の本</span>
+  </a>
+  <div class="abertura">
+    <h1 id="t-livro">Livro dos yōkai</h1>
+    <p>{{total}} criaturas do folclore japonês, uma por página, com gravuras antigas e a história de cada uma. Folheie na ordem ou pule para quem você quiser.</p>
+    <p class="so-js"><a class="botao" id="abrir" href="#tengu">Começar a ler</a></p>
+    <div class="busca so-js" role="search">
+      <label for="busca">Procurar pelo nome</label>
+      <input id="busca" type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-describedby="busca-dica">
+      <small id="busca-dica">Com ou sem acento, em japonês ou pelo que é: “raposa”, “guarda-chuva”.</small>
+    </div>
+  </div>
+  <div class="indices so-js">
+    <p class="conta" role="status"></p>
+    <fieldset class="ordem">
+      <legend class="so-voz">Ordem do índice</legend>
+      <label><input type="radio" name="ordem" value="lugar" checked> Por lugar</label>
+      <label><input type="radio" name="ordem" value="az"> De A a Z</label>
+    </fieldset>
+    <div class="lista"></div>
+  </div>
+</section>
+
+<p class="longe so-js" hidden></p>
+<div id="mesa">
+{{secoes}}
+  <nav class="abas so-js" aria-label="Capítulos">
+    {{abas}}
+  </nav>
+  <span class="fita so-js" aria-hidden="true" hidden></span>
+</div>
+</main>
+
+<nav class="barra so-js" aria-label="Folhear">
+  <button type="button" class="volta"><span aria-hidden="true">‹</span><span class="rotulo">Anterior</span></button>
+  <a class="posicao" href="#capa"></a>
+  <button type="button" class="marca"></button>
+  <button type="button" class="segue"><span class="rotulo">Próxima</span><span aria-hidden="true">›</span></button>
+</nav>
+<p class="so-voz" id="fala" role="status"></p>
+<div class="aviso" role="status"></div>
+
+<footer>
+  <p>Textos escritos para este livro a partir das fontes que estão em cada página. As imagens são gravuras, pinturas e fotos em domínio público ou de licença livre, do Wikimedia Commons; a legenda leva ao original. Para as criaturas sem imagem livre, a ilustração foi feita com inteligência artificial, e a legenda diz isso.</p>
+</footer>
+</body>
+</html>

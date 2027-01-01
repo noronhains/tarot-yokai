@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test \"testes/*.test.mjs\"",
-    "mapa": "node ferramentas/mapa.mjs"
+    "mapa": "node ferramentas/mapa.mjs",
+    "livro": "node ferramentas/livro.mjs"
   }
 }

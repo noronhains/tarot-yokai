@@ -2,6 +2,8 @@
 
 As 78 cartas do Yōkai Tarot (Lo Scarabeo, arte de Marga Biazzi, texto de Paolo Bertazzo) em português: quem é cada criatura do folclore japonês, de onde vem a história e o que a carta diz. Tem carta do dia, busca, tiragem, o jogo das cem histórias e um mapa de onde cada uma acontece.
 
+No mesmo endereço mora o **Livro dos yōkai** (`/livro/`), uma enciclopédia para folhear com 138 criaturas, à parte do baralho.
+
 No ar em https://noronhains.github.io/tarot-yokai/
 
 ## Rodar
@@ -41,6 +43,25 @@ Fato novo em “De onde vem” precisa de fonte no fim da carta.
 ## Pôr uma história no mapa
 
 Uma linha em `LUGARES`, no `js/lugares.js`: a carta, a província e o que se conta lá. O lugar precisa estar escrito no texto da carta, com fonte; `npm test` acusa nome ou data que só apareça no mapa. História sem lugar certo fica na lista “Sem lugar no mapa”.
+
+## O livro dos yōkai
+
+Fica todo em `livro/` e não fala de tarot. O `livro/index.html` é gerado: não o edite.
+
+| Arquivo | O que faz |
+| --- | --- |
+| `livro/textos/*.js` | Os textos, um arquivo por capítulo. A ordem do arquivo é a ordem das páginas |
+| `livro/textos/imagens.js`, `livro/img/` | As imagens, guardadas aqui, com legenda, descrição e o nome do original no Commons. Sem `original`, é ilustração feita para o livro, e a legenda diz |
+| `livro/textos/leituras.js` | Como se lê cada nome, em kana |
+| `livro/modelo.html` | A capa, o índice e a barra |
+| `ferramentas/livro.mjs` | Junta tudo no `livro/index.html` e no `livro/yokai.json`, o mesmo livro em dados, que o deshia lê (`npm run livro`) |
+| `livro/js/livro.js` | Abre, folheia, procura e cuida da fita |
+| `livro/js/virada.js` | O movimento da folha, com o dedo ou pelos botões |
+| `livro/js/regras.js` | A busca e as regras da fita, sem tocar na página |
+
+Para pôr uma criatura: escreva no arquivo do capítulo, com pelo menos uma fonte (`'ja:天狗'` é a página 天狗 da Wikipédia japonesa), ponha a leitura em `leituras.js` e a imagem em `imagens.js`, rode `npm run livro` e `npm test`. O teste cobra a imagem; sem ela, a página mostraria o nome em japonês no lugar.
+
+A fita marca onde você parou e fica só no aparelho. Ela acompanha quem folheia a partir da página marcada; quem chega pela busca ou pelo índice não a tira do lugar.
 
 ## Imagens
 
