@@ -284,9 +284,9 @@ export const IMAGENS = {
     alt: 'Gravura: mulher de cabelo desgrenhado e roupa de corte se olha no espelho, ao lado de uma cortina de armação.',
   },
   'hanako-san': {
-    w: 880, h: 1100,
-    legenda: 'Hanako-san, ilustração feita por código, com ajuda de inteligência artificial para este livro, 2026.',
-    alt: 'Ilustração: menina de franja, blusa branca e saia vermelha de alça, parada num corredor escuro diante de uma fila de portas.',
+    w: 879, h: 1100,
+    legenda: 'Hanako-san, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: menina pálida de cabelo preto na altura do queixo, blusa branca e saia vermelha de alça, parada à porta entreaberta de um banheiro antigo de madeira, com uma das mãos na porta.',
   },
   // Estradas e noite
   'hyakki-yagyo': {
