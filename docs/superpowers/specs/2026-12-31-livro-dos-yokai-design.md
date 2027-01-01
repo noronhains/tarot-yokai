@@ -8,8 +8,8 @@ Folhear um livro, um yōkai por vez, e ir aprendendo. O yokai.com tem o conteúd
 
 ## O que é
 
-- 120 yōkai: os 66 que já estão no site (sem os deuses e personagens de conto: Amaterasu, Izanami, Fūjin, Ryūjin, Kaguya-hime, Orihime, Kintarō e o coelho da lua) e 54 famosos que faltavam.
-- Sete capítulos, por onde se encontra cada um: montanhas e matas, rios e mar, dentro de casa, estradas e noite, coisas que ganharam vida, fantasmas e fogos, bichos que enganam.
+- 138 criaturas: todas as 74 que já estão no site e 64 famosas que faltavam. Deuses e personagens de conto entram também (pedido do Igor em 31/12, depois do primeiro desenho).
+- Nove capítulos, por onde se encontra cada uma: montanhas e matas, rios e mar, dentro de casa, estradas e noite, coisas que ganharam vida, fantasmas e fogos, bichos que enganam, deuses, gente de conto.
 - No computador, livro aberto em duas páginas: gravura e ficha à esquerda, nome e texto à direita. No celular, um yōkai por tela.
 - Vira com o dedo, com as setas do teclado e com botões. Avança para a direita, como livro brasileiro.
 - Marca-página: acompanha quem folheia. Quem chega por busca, índice ou link não leva a fita junto; "Marcar aqui" a muda, com "Desfazer". Vale por aparelho.

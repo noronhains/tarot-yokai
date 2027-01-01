@@ -2,7 +2,7 @@
 
 > Execução na própria sessão (superpowers:executing-plans), tarefa por tarefa.
 
-**Goal:** um livro de 120 yōkai para folhear em `/livro/`, com marca-página e busca.
+**Goal:** um livro de 138 criaturas para folhear em `/livro/`, com marca-página e busca.
 
 **Architecture:** os textos ficam em módulos por capítulo; `ferramentas/livro.mjs` gera `livro/index.html` com tudo escrito. O script da página mostra um `<article>` por vez, vira a página e guarda a fita.
 
@@ -12,7 +12,7 @@
 
 ## Global Constraints
 
-- 120 yōkai, 7 capítulos, `id` em minúsculas sem acento; nenhuma menção a carta, naipe ou tarot no texto do livro (só o link de volta ao site).
+- 138 criaturas, 9 capítulos, `id` em minúsculas sem acento; nenhuma menção a carta, naipe ou tarot no texto do livro (só o link de volta ao site).
 - Imagens em `livro/img/<id>.webp`, no máximo 1100 px no lado maior; só domínio público ou licença livre.
 - Política de segurança da página: sem script nem estilo dentro do HTML, imagens só do próprio site.
 - pt-BR; trecho em japonês em `<span lang="ja">`.
@@ -35,7 +35,7 @@
 ### Task 2: Textos, imagens e gerador
 **Files:** `livro/textos/*.js`, `livro/img/*.webp`, `ferramentas/livro.mjs`, `livro/index.html` (gerado), `testes/livro.test.mjs`
 **Produces:** cada yōkai `{id, nome, kanji, traducao, outros?, vive, regiao?, desde?, texto: [p...], origem, fontes: [[rotulo, url]...], img?: {arquivo, legenda, alt, url, w, h}}`; `npm run livro`
-- [ ] Testes: 120, ids únicos, campos cheios, fonte em todos, imagem existe e tem alt e crédito, sem palavra de tarot, fonte japonesa cobre os ideogramas, o HTML gerado está em dia com os textos
+- [ ] Testes: 138, ids únicos, campos cheios, fonte em todos, imagem existe e tem alt e crédito, sem palavra de tarot, fonte japonesa cobre os ideogramas, o HTML gerado está em dia com os textos
 - [ ] Falham, escreve um capítulo por vez, gera, passam, commit
 
 ### Task 3: O livro na tela
