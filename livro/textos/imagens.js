@@ -1,4 +1,4 @@
-// As gravuras, guardadas em livro/img/<id>.webp. `original` é o nome do arquivo no Wikimedia Commons.
+// As imagens, guardadas em livro/img/<id>.webp. `original` é o nome do arquivo no Wikimedia Commons; sem ele, é ilustração feita para o livro.
 export const IMAGENS = {
   // Montanhas e matas
   tengu: {
@@ -61,15 +61,40 @@ export const IMAGENS = {
     legenda: 'Mulher da montanha em *Momonga Kokaidan*, de Chōbunsai Eishi, c. 1788. O desenho na roupa de um dos homens é o *manji*, símbolo budista.',
     alt: 'Gravura em duas páginas: mulher de cabelo muito comprido deitada ao pé de uma árvore e, ao lado, três homens com lanternas.',
   },
+  'ippon-datara': {
+    w: 883, h: 1100,
+    legenda: 'Ippon-datara, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: criatura de um olho e uma perna só, com capa de palha, parada na neve ao lado das próprias pegadas.',
+  },
+  inozasao: {
+    w: 883, h: 1100,
+    legenda: 'Inozasaō antes da caçada, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: javali enorme com bambu crescendo nas costas, no alto de uma pedra; embaixo, um caçador pequeno com a espingarda.',
+  },
+  nikusui: {
+    w: 883, h: 1100,
+    legenda: 'Nikusui, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração noturna: moça de sorriso largo estende a mão para a lanterna de um viajante, que recua.',
+  },
   sarugami: {
     w: 380, h: 558, original: 'Konjaku Monogatarishu Sarugami.jpg',
     legenda: 'Sarugami numa edição do século XVIII do *Konjaku Monogatarishū*.',
     alt: 'Gravura: num santuário, um homem domina os macacos diante de duas pessoas sentadas.',
   },
+  'konaki-jijii': {
+    w: 883, h: 1100,
+    legenda: 'Konaki-jijii, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: lenhador curvado na trilha carrega nas costas uma trouxa de onde sai o rosto de um velho chorando.',
+  },
   nozuchi: {
     w: 390, h: 507, original: 'SekienNodzuchi.jpg',
     legenda: 'Nozuchi em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: bicho comprido e peludo, parecido com uma minhoca gigante sem olhos, sai do mato; embaixo, uma lebre.',
+  },
+  kinoko: {
+    w: 879, h: 1100,
+    legenda: 'Kinoko levando a marmita, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: menino vestido de folhas escapa atrás de um cedro com a marmita, enquanto dois lenhadores serram um tronco.',
   },
   'bake-icho': {
     w: 330, h: 300, original: 'Buson Bake-icho-no-rei.jpg',
@@ -81,11 +106,21 @@ export const IMAGENS = {
     legenda: 'Ashinaga e Tenaga num netsuke, escultura de marfim do fim do século XIX. Coleção do LACMA, em Los Angeles.',
     alt: 'Escultura pequena de marfim: um homem de braços muito compridos nas costas de outro de pernas muito compridas.',
   },
+  kijimuna: {
+    w: 879, h: 1100,
+    legenda: 'Kijimunā, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: criança de cabelo vermelho comprido, sentada nas raízes de um gajumaru à beira-mar, mostra um peixe e sorri.',
+  },
   // Rios e mar
   kappa: {
     w: 500, h: 414, original: 'Kyoka Hyaku-Monogatari Kappa.jpg',
     legenda: 'Kappa em *Kyōka Hyaku Monogatari*, de Masasumi, 1853.',
     alt: 'Gravura colorida: kappa de pele malhada e bico comprido sentado na beira do rio.',
+  },
+  garappa: {
+    w: 879, h: 1100,
+    legenda: 'Garappa ajudando a plantar o arroz, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: garappa magro, de braços e pernas compridos e prato na cabeça, planta mudas de arroz ao lado de um lavrador de chapéu.',
   },
   ningyo: {
     w: 500, h: 376, original: 'Ningyo-no-zu-Bunka02-05.jpg',
@@ -132,6 +167,31 @@ export const IMAGENS = {
     legenda: 'Oshōuo na enciclopédia *Wakan Sansai Zue*, de Terajima Ryōan, 1712.',
     alt: 'Gravura: tartaruga com cabeça de homem careca nada entre as ondas.',
   },
+  kaijin: {
+    w: 879, h: 1100,
+    legenda: 'Kaijin, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: homem barbudo coberto de escamas, com mãos e pés de nadadeira, de pé numa pedra no mar.',
+  },
+  kawahime: {
+    w: 879, h: 1100,
+    legenda: 'Kawahime, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração noturna: mulher de quimono de pé na água, junto à roda do moinho, e cinco homens curvados com a testa no chão.',
+  },
+  kawaguma: {
+    w: 879, h: 1100,
+    legenda: 'Kawaguma, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: um braço preto e peludo sai do rio e agarra a espingarda na borda do barco; samurai e barqueiro se assustam.',
+  },
+  fuchizaru: {
+    w: 879, h: 1100,
+    legenda: 'Fuchizaru, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: macaco de cara vermelha, com água até o peito num poço ao pé da cachoeira, estica um braço enorme até a margem.',
+  },
+  'ichimoku-nyudo': {
+    w: 879, h: 1100,
+    legenda: 'O senhor do lago Kamo, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: monge careca com um olho só, no alto da cabeça, sai do lago com um peixe num gancho azul e estende a mão para um cavalo.',
+  },
   kiyohime: {
     w: 765, h: 1100, original: 'Kiyohime-Serpent-1890-Tsukioka-Yoshitoshi.png',
     legenda: 'Kiyohime na margem do rio Hidaka, da série *Trinta e seis fantasmas*, de Tsukioka Yoshitoshi, 1890.',
@@ -153,6 +213,11 @@ export const IMAGENS = {
     alt: 'Gravura: menino com um guarda-chuva sem cabo na cabeça e uma lanterna na mão, debaixo da chuva.',
   },
   // Dentro de casa
+  'zashiki-warashi': {
+    w: 879, h: 1100,
+    legenda: 'Zashiki-warashi, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: criança de franja e quimono vermelho espia atrás da porta de correr; no tatame há uma bola e pegadas de cinza.',
+  },
   nurarihyon: {
     w: 500, h: 578, original: 'Suushi Nurarihyon.jpg',
     legenda: 'Nurarihyon no rolo *Hyakkai Zukan*, de Sawaki Sūshi, 1737.',
@@ -193,6 +258,11 @@ export const IMAGENS = {
     legenda: 'Futakuchi-onna em *Ehon Hyaku Monogatari*, de Takehara Shunsen, 1841.',
     alt: 'Gravura colorida: mulher sentada come enquanto as mechas do cabelo levam comida à boca escondida na nuca.',
   },
+  binbogami: {
+    w: 879, h: 1100,
+    legenda: 'Binbōgami e o cheiro do missô assado, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: velho magro de quimono remendado, agachado no armário de uma casa pobre, abana com um leque rasgado o missô na brasa.',
+  },
   kamikiri: {
     w: 1100, h: 588, original: 'Suushi Kamikiri.jpg',
     legenda: 'Kamikiri no rolo *Hyakkai Zukan*, de Sawaki Sūshi, 1737.',
@@ -213,11 +283,21 @@ export const IMAGENS = {
     legenda: 'Aonyōbō em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: mulher de cabelo desgrenhado e roupa de corte se olha no espelho, ao lado de uma cortina de armação.',
   },
+  'hanako-san': {
+    w: 880, h: 1100,
+    legenda: 'Hanako-san, ilustração feita por código, com ajuda de inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: menina de franja, blusa branca e saia vermelha de alça, parada num corredor escuro diante de uma fila de portas.',
+  },
   // Estradas e noite
   'hyakki-yagyo': {
     w: 1100, h: 548, original: 'Hyakki-Yagyo-Emaki Tsukumogami 1.jpg',
     legenda: 'Trecho de um rolo do desfile, o *Hyakki Yagyō Emaki*, do período Muromachi.',
     alt: 'Pintura em rolo de fundo dourado: objetos com braços e pernas e pequenos monstros desfilam, um atrás do outro.',
+  },
+  'yagyo-san': {
+    w: 879, h: 1100,
+    legenda: 'Yagyō-san, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: ogro barbudo de um olho só monta um cavalo preto sem cabeça; na estrada, um homem está deitado de bruços com as sandálias na cabeça.',
   },
   nurikabe: {
     w: 960, h: 799, original: 'Torin Nukaribe.jpg',
@@ -235,12 +315,12 @@ export const IMAGENS = {
     alt: 'Gravura colorida: mulher de quimono ajoelhada junto a um santuário; o rosto só tem a boca, de dentes pretos.',
   },
   nuppeppo: {
-    w: 330, h: 422, original: 'Suushi Nuppeppo.jpg',
+    w: 360, h: 460, original: 'Suushi Nuppeppo.jpg',
     legenda: 'Nuppeppō no rolo *Hyakkai Zukan*, de Sawaki Sūshi, 1737.',
     alt: 'Pintura: um monte de carne branca com pés e mãos; as dobras da pele formam um rosto.',
   },
   'mikoshi-nyudo': {
-    w: 330, h: 295, original: 'Suushi Mikoshi-nyudo.jpg',
+    w: 448, h: 400, original: 'Suushi Mikoshi-nyudo.jpg',
     legenda: 'Mikoshi-nyūdō no rolo *Hyakkai Zukan*, de Sawaki Sūshi, 1737.',
     alt: 'Pintura: monge careca, de olhos vesgos, apoiado num cajado, olha por cima do ombro.',
   },
@@ -250,37 +330,52 @@ export const IMAGENS = {
     alt: 'Pintura: figura de roupa de monge, com um olho só, enorme, no alto da testa.',
   },
   'tofu-kozo': {
-    w: 330, h: 444, original: 'Masasumi Tofu-kozo.jpg',
+    w: 400, h: 538, original: 'Masasumi Tofu-kozo.jpg',
     legenda: 'Tōfu-kozō em *Kyōka Hyaku Monogatari*, de Masasumi, 1853.',
     alt: 'Gravura colorida: menino de chapelão de palha, debaixo da chuva, leva um bloco de tofu numa bandeja.',
   },
   wanyudo: {
-    w: 330, h: 429, original: 'SekienWanyudo.jpg',
+    w: 389, h: 506, original: 'SekienWanyudo.jpg',
     legenda: 'Wanyūdō em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: roda de carro de boi em chamas, com a cabeça de um homem barbudo no lugar do eixo, diante de um portão.',
   },
   katasharin: {
-    w: 330, h: 429, original: 'SekienKatawaguruma.jpg',
+    w: 400, h: 520, original: 'SekienKatawaguruma.jpg',
     legenda: 'Katawaguruma em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: uma mulher montada numa roda de carroça em chamas passa diante de uma casa com lanterna.',
   },
   oboroguruma: {
-    w: 330, h: 434, original: 'SekienOboro-guruma.jpg',
+    w: 389, h: 512, original: 'SekienOboro-guruma.jpg',
     legenda: 'Oboroguruma em *Konjaku Hyakki Shūi*, de Toriyama Sekien, c. 1781.',
     alt: 'Gravura: carro de boi quase transparente, à noite, com um rosto enorme e cabeludo na frente.',
   },
+  'ittan-momen': {
+    w: 883, h: 1100,
+    legenda: 'Ittan-momen, ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: uma tira comprida de pano branco ondula no céu sobre a aldeia, e um homem de chapéu levanta os braços, assustado.',
+  },
+  'sunakake-babaa': {
+    w: 879, h: 1100,
+    legenda: 'Ninguém vê a sunakake-babaa, só a areia. Ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração: areia cai do alto dos cedros, ao lado de um torii, sobre um viajante que protege a cabeça; não há ninguém nas árvores.',
+  },
+  'betobeto-san': {
+    w: 879, h: 1100,
+    legenda: '“Pode passar na frente.” Ilustração feita com inteligência artificial para este livro, 2026.',
+    alt: 'Ilustração noturna: viajante com lanterna encosta na beira do caminho e se curva; no chão passam só marcas de tamanco molhado, sem ninguém.',
+  },
   dodomeki: {
-    w: 330, h: 445, original: 'SekienDodomeki.jpg',
+    w: 383, h: 516, original: 'SekienDodomeki.jpg',
     legenda: 'Dodomeki em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: mulher de véu e quimono, na beira de um riacho, mostra os braços cheios de olhos.',
   },
   'okuri-okami': {
-    w: 330, h: 449, original: 'Masasumi Okuri-okami.jpg',
+    w: 400, h: 544, original: 'Masasumi Okuri-okami.jpg',
     legenda: 'Okuri-ōkami em *Kyōka Hyaku Monogatari*, de Masasumi, 1853.',
     alt: 'Gravura colorida: lobo sentado no mato olha para a lua crescente entre nuvens pretas.',
   },
   dorotabo: {
-    w: 330, h: 454, original: 'SekienDorotabo.jpg',
+    w: 388, h: 534, original: 'SekienDorotabo.jpg',
     legenda: 'Dorotabō em *Konjaku Hyakki Shūi*, de Toriyama Sekien, c. 1781.',
     alt: 'Gravura: velho careca, de um olho só e três dedos em cada mão, sai da lama de um arrozal.',
   },
@@ -290,12 +385,12 @@ export const IMAGENS = {
     alt: 'Gravura: num salão, uma mulher de cabelo solto se vira para um homem, que se joga no chão de susto.',
   },
   shorokaze: {
-    w: 330, h: 312, original: 'Masasumi Mafu.jpg',
+    w: 480, h: 454, original: 'Masasumi Mafu.jpg',
     legenda: '*Mafū*, “vento demoníaco”, em *Kyōka Hyaku Monogatari*, de Masasumi, 1853.',
     alt: 'Gravura: redemoinho preto espalha folhas vermelhas pelo ar.',
   },
   'kaze-no-kami': {
-    w: 330, h: 409, original: 'ShunsenKazenokami.jpg',
+    w: 400, h: 496, original: 'ShunsenKazenokami.jpg',
     legenda: 'Kaze no kami em *Ehon Hyaku Monogatari*, de Takehara Shunsen, 1841.',
     alt: 'Gravura colorida: figura magra e descabelada sopra um vento amarelo que dá voltas ao seu redor.',
   },
@@ -306,7 +401,7 @@ export const IMAGENS = {
     alt: 'Pintura: guarda-chuva fechado, com um olho e dois pés de ave.',
   },
   'chochin-obake': {
-    w: 330, h: 458, original: 'Masasumi Chochin-kozo.jpg',
+    w: 340, h: 472, original: 'Masasumi Chochin-kozo.jpg',
     legenda: 'Lanterna em *Kyōka Hyaku Monogatari*, de Masasumi, 1853.',
     alt: 'Gravura colorida: menino de quimono azul, com uma lanterna de papel no lugar do rosto; ao lado, uma chama preta.',
   },
@@ -316,7 +411,7 @@ export const IMAGENS = {
     alt: 'Gravura: figura de manto, com um alaúde japonês no lugar da cabeça, anda com uma bengala.',
   },
   boroboroton: {
-    w: 330, h: 530, original: 'SekienBoroboroton.jpg',
+    w: 476, h: 765, original: 'SekienBoroboroton.jpg',
     legenda: 'Boroboroton em *Hyakki Tsurezure Bukuro*, de Toriyama Sekien, 1784.',
     alt: 'Gravura: um acolchoado velho, xadrez, se levanta do chão com braços e garras.',
   },
@@ -337,12 +432,12 @@ export const IMAGENS = {
   },
   // Fantasmas e fogos
   yurei: {
-    w: 230, h: 480, original: 'Oyuki.jpg',
+    w: 256, h: 531, original: 'Oyuki.jpg',
     legenda: 'O fantasma de Oyuki, de Maruyama Ōkyo, 1750.',
     alt: 'Pintura em rolo: mulher pálida, de cabelo solto e roupa clara, que vai desaparecendo para baixo.',
   },
   oiwa: {
-    w: 500, h: 343, original: 'Shunkosai Hokuei Obake.jpg',
+    w: 458, h: 640, original: 'Shunkosai Hokuei Obake.jpg',
     legenda: 'O fantasma de Oiwa na lanterna, da série *Cem histórias*, de Katsushika Hokusai.',
     alt: 'Gravura: lanterna de papel rasgada que virou rosto de mulher, com olhos caídos, boca aberta e cabelo preto.',
   },
@@ -357,7 +452,7 @@ export const IMAGENS = {
     alt: 'Gravura: mulher de cabelo solto, com um bebê nos braços, dentro de um rio, debaixo de chuva.',
   },
   'hone-onna': {
-    w: 330, h: 439, original: 'SekienHoneonna.jpg',
+    w: 400, h: 532, original: 'SekienHoneonna.jpg',
     legenda: 'Hone-onna em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: mulher de quimono e cabelo arrumado chega a um portão com uma lanterna de peônias na mão.',
   },
@@ -367,17 +462,17 @@ export const IMAGENS = {
     alt: 'Gravura em três folhas: esqueleto gigante se curva sobre dois guerreiros; à esquerda, a princesa lê um pergaminho.',
   },
   hannya: {
-    w: 330, h: 407, original: 'SekienHannya.jpg',
+    w: 391, h: 482, original: 'SekienHannya.jpg',
     legenda: 'Hannya em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: figura de chifres e manto comprido solta uma baforada de fumaça sobre uma mesa de oferendas.',
   },
   ikiryo: {
-    w: 330, h: 428, original: 'SekienIkiryo.jpg',
+    w: 392, h: 508, original: 'SekienIkiryo.jpg',
     legenda: 'Ikiryō em *Gazu Hyakki Yagyō*, de Toriyama Sekien, 1776.',
     alt: 'Gravura: fantasma de uma mulher de quimono flutua sobre uma lanterna e lê um papel comprido.',
   },
   shinigami: {
-    w: 330, h: 414, original: 'ShunsenShinigami.jpg',
+    w: 400, h: 502, original: 'ShunsenShinigami.jpg',
     legenda: 'Shinigami em *Ehon Hyaku Monogatari*, de Takehara Shunsen, 1841.',
     alt: 'Gravura colorida: homem magro, de cabelo arrepiado e quase sem roupa, parado na porta de uma casa.',
   },
@@ -387,17 +482,17 @@ export const IMAGENS = {
     alt: 'Gravura: mulher de cabelo preto comprido e chifres atrás de uma lanterna de papel; no chão, uma caixa de costura e uma folha escrita.',
   },
   hitodama: {
-    w: 330, h: 441, original: 'SekienHitodama.jpg',
+    w: 392, h: 524, original: 'SekienHitodama.jpg',
     legenda: 'Hitodama em *Konjaku Gazu Zoku Hyakki*, de Toriyama Sekien, 1779.',
     alt: 'Gravura: bola de luz de rabo comprido sai voando pela janela de uma casa, por cima de um pinheiro.',
   },
   onibi: {
-    w: 330, h: 631, original: 'Wakan Sansai Zue - Onibi.jpg',
+    w: 400, h: 765, original: 'Wakan Sansai Zue - Onibi.jpg',
     legenda: 'Onibi na enciclopédia *Wakan Sansai Zue*, de Terajima Ryōan, 1712.',
     alt: 'Gravura: chamas soltas flutuam no ar e sobre o mato.',
   },
   sogenbi: {
-    w: 330, h: 423, original: 'SekienSogenbi.jpg',
+    w: 400, h: 513, original: 'SekienSogenbi.jpg',
     legenda: 'Sōgen-bi em *Gazu Hyakki Yagyō*, de Toriyama Sekien, 1776.',
     alt: 'Gravura: cabeça de monge dentro de uma bola de fogo voa sobre o mato e um riacho.',
   },
@@ -407,12 +502,12 @@ export const IMAGENS = {
     alt: 'Gravura: à noite, raposas claras, cada uma com a sua chama, reunidas debaixo de uma árvore grande.',
   },
   'abura-bo': {
-    w: 330, h: 362, original: 'Genrin Abura-nusubito.jpg',
+    w: 400, h: 439, original: 'Genrin Abura-nusubito.jpg',
     legenda: 'O fogo do ladrão de óleo em *Kokon Hyakumonogatari Hyōban*, de Yamaoka Genrin, 1686.',
     alt: 'Gravura: cabeça em chamas voa sobre homens que se jogam no chão de susto.',
   },
   kazenbo: {
-    w: 330, h: 436, original: 'SekienKazenbo.jpg',
+    w: 388, h: 513, original: 'SekienKazenbo.jpg',
     legenda: 'Kazenbō em *Konjaku Hyakki Shūi*, de Toriyama Sekien, c. 1781.',
     alt: 'Gravura: monge magro, envolto em fumaça, atrás de uma árvore.',
   },
@@ -433,17 +528,17 @@ export const IMAGENS = {
     alt: 'Gravura: raposa de várias caudas voa numa nuvem preta sobre uma ponte cheia de guerreiros assustados.',
   },
   tanuki: {
-    w: 330, h: 440, original: 'SekienTanuki.jpg',
+    w: 384, h: 512, original: 'SekienTanuki.jpg',
     legenda: 'Tanuki em *Gazu Hyakki Yagyō*, de Toriyama Sekien, 1776.',
     alt: 'Gravura em preto e branco: um tanuki em pé nas patas de trás, junto à cerca de uma casa, olha para a lua.',
   },
   bakeneko: {
-    w: 330, h: 271, original: 'Buson Bakeneko.jpg',
+    w: 484, h: 398, original: 'Buson Bakeneko.jpg',
     legenda: 'Bakeneko num rolo de yōkai de Yosa Buson, c. 1754.',
     alt: 'Desenho a nanquim: gato em pé nas patas de trás, com um pano na cabeça e as garras para fora.',
   },
   nekomata: {
-    w: 330, h: 392, original: 'Suushi Nekomata.jpg',
+    w: 500, h: 594, original: 'Suushi Nekomata.jpg',
     legenda: 'Nekomata no rolo *Hyakkai Zukan*, de Sawaki Sūshi, 1737.',
     alt: 'Pintura: gata de quimono vermelho toca shamisen sentada no chão.',
   },
@@ -458,7 +553,7 @@ export const IMAGENS = {
     alt: 'Gravura escura: demônio felino em pé, cercado de fumaça e chamas.',
   },
   kawauso: {
-    w: 330, h: 430, original: 'SekienKawauso.jpg',
+    w: 384, h: 500, original: 'SekienKawauso.jpg',
     legenda: 'Kawauso em *Gazu Hyakki Yagyō*, de Toriyama Sekien, 1776.',
     alt: 'Gravura: lontra vestida de gente, com um chapelão de palha, anda em pé no escuro.',
   },
@@ -468,27 +563,27 @@ export const IMAGENS = {
     alt: 'Pintura: cachorro vestido com roupa preta de sacerdote, sentado como gente.',
   },
   tesso: {
-    w: 330, h: 430, original: 'SekienTesso.jpg',
+    w: 392, h: 511, original: 'SekienTesso.jpg',
     legenda: 'Tesso em *Gazu Hyakki Yagyō*, de Toriyama Sekien, 1776.',
     alt: 'Gravura: rato do tamanho de um homem, de roupa de monge, rói livros sagrados rodeado de ratos menores.',
   },
   kamaitachi: {
-    w: 330, h: 455, original: 'Masasumi Kamaitachi.jpg',
+    w: 400, h: 552, original: 'Masasumi Kamaitachi.jpg',
     legenda: 'Kamaitachi em *Kyōka Hyaku Monogatari*, de Masasumi, 1853.',
     alt: 'Gravura colorida: doninha com foices no lugar das patas da frente gira num redemoinho de folhas.',
   },
   nue: {
-    w: 330, h: 475, original: 'Kuniyoshi Taiba (The End).jpg',
+    w: 395, h: 569, original: 'Kuniyoshi Taiba (The End).jpg',
     legenda: 'O nue desce sobre o palácio numa nuvem preta, de Utagawa Kuniyoshi, 1852.',
     alt: 'Gravura: bicho de cara de macaco, patas de tigre e rabo de cobra desce do céu em meio a raios e nuvens pretas.',
   },
   raiju: {
-    w: 330, h: 398, original: 'ShunsenKaminari.jpg',
+    w: 400, h: 482, original: 'ShunsenKaminari.jpg',
     legenda: 'A fera do trovão em *Ehon Hyaku Monogatari*, de Takehara Shunsen, 1841.',
-    alt: 'Gravura: um bicho de garras aparece no meio de um redemoinho de nuvens de tempestade.',
+    alt: 'Gravura: duas feras peludas, uma no alto de um barranco e outra saindo de um redemoinho de vento e nuvens.',
   },
   baku: {
-    w: 330, h: 471, original: 'HokusaiBaku.jpg',
+    w: 460, h: 656, original: 'HokusaiBaku.jpg',
     legenda: 'Baku, de Katsushika Hokusai.',
     alt: 'Gravura: animal corpulento e peludo, com tromba comprida e patas listradas de tigre.',
   },
@@ -503,7 +598,7 @@ export const IMAGENS = {
     alt: 'Gravura: guerreiros de armadura descansam debaixo de uma árvore e olham um pássaro preto que voa ao longe.',
   },
   basan: {
-    w: 330, h: 417, original: 'ShunsenBasan.jpg',
+    w: 400, h: 506, original: 'ShunsenBasan.jpg',
     legenda: 'Basan em *Ehon Hyaku Monogatari*, de Takehara Shunsen, 1841.',
     alt: 'Gravura colorida: ave parecida com um galo solta fogo vermelho pelo bico, entre bambus.',
   },

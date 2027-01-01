@@ -1,7 +1,8 @@
-// Gera livro/index.html a partir de livro/textos/. Rode com: npm run livro
+// Gera livro/index.html e livro/yokai.json a partir de livro/textos/. Rode com: npm run livro
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { CAPITULOS } from '../livro/textos/capitulos.js';
 import { IMAGENS } from '../livro/textos/imagens.js';
+import { LEITURAS } from '../livro/textos/leituras.js';
 
 const raiz = new URL('../', import.meta.url);
 export const TOTAL = CAPITULOS.reduce((n, c) => n + c.yokai.length, 0);
@@ -28,7 +29,7 @@ const gravura = (y) => {
   const g = IMAGENS[y.id];
   return g ? `<figure>
         <img src="img/${y.id}.webp" width="${g.w}" height="${g.h}" alt="${seguro(g.alt)}" loading="lazy" decoding="async">
-        <figcaption>${rico(g.legenda)} <a href="https://commons.wikimedia.org/wiki/File:${seguro(encodeURIComponent(g.original.replaceAll(' ', '_')))}">Ver o original</a></figcaption>
+        <figcaption>${rico(g.legenda)}${g.original ? ` <a href="https://commons.wikimedia.org/wiki/File:${seguro(encodeURIComponent(g.original.replaceAll(' ', '_')))}">Ver o original</a>` : ''}</figcaption>
       </figure>`
     : `<div class="sem-gravura" aria-hidden="true"><span lang="ja"${tamanho(y.kanji)}>${y.kanji}</span></div>`;
 };
@@ -71,9 +72,21 @@ ${c.yokai.map((y) => artigo(y, ++n)).join('\n')}
   return semFonte.replace('{{ideogramas}}', encodeURIComponent(ideogramas)).replaceAll('\r\n', '\n');
 }
 
+// O mesmo livro em dados, para quem lê de fora do navegador (o deshia, no Raspberry). A ordem é a do livro.
+const liso = (t) => t.replaceAll('*', '');
+export function dados() {
+  const yokai = CAPITULOS.flatMap((c) => c.yokai.map((y) => ({
+    id: y.id, nome: y.nome, kanji: y.kanji, leitura: LEITURAS[y.id], traducao: liso(y.traducao), capitulo: c.nome,
+    vive: liso(y.vive), regiao: liso(y.regiao ?? ''), texto: y.texto.map(liso), origem: liso(y.origem),
+    img: IMAGENS[y.id] ? `img/${y.id}.webp` : '', legenda: liso(IMAGENS[y.id]?.legenda ?? ''),
+  })));
+  return `[\n${yokai.map((y) => JSON.stringify(y)).join(',\n')}\n]\n`;
+}
+
 if (process.argv[1]?.replaceAll('\\', '/').endsWith('ferramentas/livro.mjs')) {
   const faltam = CAPITULOS.flatMap((c) => c.yokai).filter((y) => IMAGENS[y.id] && !existsSync(new URL(`livro/img/${y.id}.webp`, raiz)));
   if (faltam.length) console.warn('Sem arquivo de imagem:', faltam.map((y) => y.id).join(', '));
   writeFileSync(new URL('livro/index.html', raiz), gera());
+  writeFileSync(new URL('livro/yokai.json', raiz), dados());
   console.log(`livro/index.html: ${TOTAL} criaturas em ${CAPITULOS.length} capítulos`);
 }

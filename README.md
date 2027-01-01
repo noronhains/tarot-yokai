@@ -51,14 +51,15 @@ Fica todo em `livro/` e não fala de tarot. O `livro/index.html` é gerado: não
 | Arquivo | O que faz |
 | --- | --- |
 | `livro/textos/*.js` | Os textos, um arquivo por capítulo. A ordem do arquivo é a ordem das páginas |
-| `livro/textos/imagens.js`, `livro/img/` | As gravuras, guardadas aqui, com legenda, descrição e o nome do original no Commons |
+| `livro/textos/imagens.js`, `livro/img/` | As imagens, guardadas aqui, com legenda, descrição e o nome do original no Commons. Sem `original`, é ilustração feita para o livro, e a legenda diz |
+| `livro/textos/leituras.js` | Como se lê cada nome, em kana |
 | `livro/modelo.html` | A capa, o índice e a barra |
-| `ferramentas/livro.mjs` | Junta tudo no `livro/index.html` (`npm run livro`) |
+| `ferramentas/livro.mjs` | Junta tudo no `livro/index.html` e no `livro/yokai.json`, o mesmo livro em dados, que o deshia lê (`npm run livro`) |
 | `livro/js/livro.js` | Abre, folheia, procura e cuida da fita |
 | `livro/js/virada.js` | O movimento da folha, com o dedo ou pelos botões |
 | `livro/js/regras.js` | A busca e as regras da fita, sem tocar na página |
 
-Para pôr uma criatura: escreva no arquivo do capítulo, com pelo menos uma fonte (`'ja:天狗'` é a página 天狗 da Wikipédia japonesa), rode `npm run livro` e `npm test`. Sem gravura em `imagens.js`, a página mostra o nome em japonês no lugar.
+Para pôr uma criatura: escreva no arquivo do capítulo, com pelo menos uma fonte (`'ja:天狗'` é a página 天狗 da Wikipédia japonesa), ponha a leitura em `leituras.js` e a imagem em `imagens.js`, rode `npm run livro` e `npm test`. O teste cobra a imagem; sem ela, a página mostraria o nome em japonês no lugar.
 
 A fita marca onde você parou e fica só no aparelho. Ela acompanha quem folheia a partir da página marcada; quem chega pela busca ou pelo índice não a tira do lugar.
 

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { CAPITULOS } from '../livro/textos/capitulos.js';
 import { IMAGENS } from '../livro/textos/imagens.js';
-import { TOTAL, gera } from '../ferramentas/livro.mjs';
+import { LEITURAS } from '../livro/textos/leituras.js';
+import { TOTAL, dados, gera } from '../ferramentas/livro.mjs';
 import { procura } from '../livro/js/regras.js';
 
 const raiz = new URL('../', import.meta.url);
@@ -43,7 +44,8 @@ test('itálicos e aspas estão fechados', () => {
   }
 });
 
-test('toda gravura existe, é leve, tem descrição, legenda e original', () => {
+test('toda criatura tem imagem; a gravura aponta para o original, e a feita para o livro diz que é', () => {
+  assert.deepEqual([...ids].filter((id) => !IMAGENS[id]), []);
   for (const [id, g] of Object.entries(IMAGENS)) {
     assert.ok(ids.has(id), `${id} não está no livro`);
     const arquivo = new URL(`livro/img/${id}.webp`, raiz);
@@ -51,10 +53,23 @@ test('toda gravura existe, é leve, tem descrição, legenda e original', () => 
     assert.ok(statSync(arquivo).size < 420_000, `${id}: ${statSync(arquivo).size} bytes`);
     assert.ok(g.alt.length >= 30, `${id}: descrição`);
     assert.ok(g.legenda.length >= 15 && g.legenda.endsWith('.'), `${id}: legenda`);
-    assert.match(g.original, /\.(jpe?g|png)$/i, `${id}: original`);
+    if (g.original) assert.match(g.original, /\.(jpe?g|png)$/i, `${id}: original`);
+    else assert.match(g.legenda, /inteligência artificial para este livro/, `${id}: sem original, a legenda diz de onde veio`);
     assert.ok(g.w > 200 && g.h > 200 && Math.max(g.w, g.h) <= 1100, `${id}: tamanho`);
   }
   for (const f of readdirSync(new URL('livro/img/', raiz))) assert.ok(f === 'capa.webp' || IMAGENS[f.replace('.webp', '')], `${f} sobrando`);
+});
+
+test('o livro em dados está em dia e diz como se lê cada nome', () => {
+  assert.equal(le('livro/yokai.json'), dados(), 'rode npm run livro');
+  const lista = JSON.parse(dados());
+  assert.deepEqual(lista.map((y) => y.id), todos.map((y) => y.id));
+  assert.deepEqual(Object.keys(LEITURAS).sort(), [...ids].sort());
+  for (const y of lista) {
+    assert.match(y.leitura, /^[ぁ-ゖァ-ヺー・]+$/, `${y.id}: ${y.leitura}`);
+    assert.doesNotMatch(JSON.stringify(y), /\*|<[a-z]/i, y.id);
+    if (y.img) assert.ok(existsSync(new URL(`livro/${y.img}`, raiz)), y.id);
+  }
 });
 
 test('o livro não se mistura com o baralho', () => {
